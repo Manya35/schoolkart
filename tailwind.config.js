@@ -17,8 +17,8 @@ export default {
         info: { DEFAULT: "#2878D0", 50: "#E8F1FB" },
       },
       fontFamily: {
-        display: ["Poppins", "system-ui", "sans-serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["Poppins", "Noto Sans Devanagari", "system-ui", "sans-serif"],
+        sans: ["Inter", "Noto Sans Devanagari", "system-ui", "sans-serif"],
       },
       boxShadow: {
         card: "0 1px 2px rgba(41,32,91,0.06), 0 4px 14px -6px rgba(41,32,91,0.10)",

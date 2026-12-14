@@ -7,6 +7,55 @@ import { Button, IconBtn, SectionHead } from "../components/ui";
 import { NoteCard, ProductCard } from "../components/Cards";
 import type { ArtKey } from "../data/types";
 
+const REVIEWS = [
+  {
+    name: "Ananya Iyer",
+    role: "Student",
+    detail: "Class 10, Delhi Public School",
+    stars: 5,
+    text: "Ordered a geometry box, notebooks and pens for my exams and got them in two days. Finding everything for my school in one app is so easy.",
+    color: "#6037C7",
+    tone: "bg-lav text-brand-700",
+  },
+  {
+    name: "Kabir Sethi",
+    role: "Student",
+    detail: "Class 12, Modern School",
+    stars: 5,
+    text: "Bought the topper's Physics notes for ₹59. Short, exam-focused and they opened in my library right after paying.",
+    color: "#2878D0",
+    tone: "bg-lav text-brand-700",
+  },
+  {
+    name: "Arjun Nair",
+    role: "Student seller",
+    detail: "Class 11, St. Xavier's School",
+    stars: 5,
+    text: "Sold last year's books and stationery within a week to a verified buyer from my school. Listing took two minutes.",
+    color: "#F2994A",
+    tone: "bg-sun-50 text-[#A8730A]",
+  },
+  {
+    name: "Rohit Malhotra",
+    role: "Parent",
+    detail: "Parent of a Class 6 student, KV",
+    stars: 5,
+    text: "A much-needed platform for parents. No more running between shops for uniforms and books every April.",
+    color: "#219653",
+    tone: "bg-ok-50 text-ok",
+  },
+  {
+    name: "Sunita Sharma",
+    role: "Teacher",
+    detail: "Hindi teacher, Kendriya Vidyalaya",
+    stars: 5,
+    lang: "hi",
+    text: "बच्चों और अभिभावकों के लिए बहुत ज़रूरी प्लेटफ़ॉर्म है। ऐप चलाना आसान है और टॉपर्स के नोट्स एक ही जगह मिल जाते हैं।",
+    color: "#D64545",
+    tone: "bg-info-50 text-info",
+  },
+];
+
 export default function Home() {
   const nav = useNavigate();
   const { user, schoolId, cart, notifications, notes, products, recentlyViewed, library } = useStore();
@@ -200,6 +249,34 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* Reviews */}
+      <section className="pt-8">
+        <SectionHead title="What students, parents and teachers say" />
+        <div className="no-scrollbar flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1">
+          {REVIEWS.map((r) => (
+            <figure key={r.name} className="flex w-[262px] shrink-0 snap-start flex-col rounded-[22px] bg-white p-4 shadow-card">
+              <div className="flex items-center justify-between">
+                <div className="flex gap-0.5" aria-label={`${r.stars} out of 5 stars`}>
+                  {[1, 2, 3, 4, 5].map((s) => (
+                    <Star key={s} size={14} className={s <= r.stars ? "fill-sun text-sun" : "text-line"} />
+                  ))}
+                </div>
+                <span className={`rounded-md px-2 py-0.5 text-[10.5px] font-bold ${r.tone}`}>{r.role}</span>
+              </div>
+              <blockquote lang={r.lang ?? "en"} className={`mt-2.5 flex-1 text-[13.5px] text-ink ${r.lang === "hi" ? "leading-[1.75]" : "leading-relaxed"}`}>{r.text}</blockquote>
+              <figcaption className="mt-3.5 flex items-center gap-2.5 border-t border-line pt-3">
+                <Avatar name={r.name} size={34} color={r.color} />
+                <div className="min-w-0">
+                  <p className="truncate text-[13px] font-semibold text-ink">{r.name}</p>
+                  <p className="truncate text-[11.5px] text-ink-soft">{r.detail}</p>
+                </div>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="px-5 pt-2 text-[11px] text-ink-faint">Sample reviews for this prototype</p>
+      </section>
 
       {/* How it works — a real sequence */}
       <section className="px-5 pt-8">
